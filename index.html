@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fotis Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="top-bar">
+    <span class="brand">Fotis // CyberSec &amp; Software</span>
+    <span class="top-badge" title="Portfolio">.</span>
+  </div>
+
+  <main class="page">
+
+    <header class="hero">
+      <h1>&lt;/&gt;Fotis Vasilopoulos</h1>
+      <p class="subtitle">Software Technician | Aspiring Pentester</p>
+    </header>
+
+    <section class="top-grid">
+      <div class="box">
+        <h2>About Me</h2>
+        <p>
+          Απόφοιτος Software Technician (ΣΑΕΚ ΔΕΛΤΑ) και IT Intern, με hands-on ανάπτυξη
+          συστήματος αποθήκης (HTML/JS &amp; Firebase). Εστίαση στο offensive security και το
+          system internals — από console modding μέχρι sandbox security testing και logic
+          flaw analysis.
+        </p>
+      </div>
+      <div class="box">
+        <h2>Tech Stack</h2>
+        <p><strong>Languages:</strong> HTML, CSS, JavaScript, Python</p>
+        <p><strong>Tools &amp; Services:</strong> Firebase, Git, Burp Suite</p>
+      </div>
+    </section>
+
+    <section class="projects-section">
+      <h2>Projects &amp; Labs</h2>
+      <div class="cards-grid">
+
+        <article class="card">
+          <h3>1. Warehouse WMS Security PoC</h3>
+          <p>
+            Εφαρμογή αποθήκης σε HTML/JS + Firestore και δοκιμές ασφάλειας σε sandbox
+            (DOM/HTML injection έλεγχος και backend logic bypass μέσω script).
+          </p>
+          <pre class="mini-log"><code>POST /api/inventory/update
+{"item_id": 42, "qty": -50}</code></pre>
+          <a class="card-link" href="warehouse.html">Λεπτομέρειες &amp; Φωτογραφίες -&gt;</a>
+        </article>
+
+        <article class="card">
+          <h3>2. Bubble Jam 1.0 (Global Game Jam)</h3>
+          <p>
+            Ομαδικό παιχνίδι στη σχολή, όπου ανέλαβα το back-end κομμάτι: λογική σκορ,
+            σύνδεση δεδομένων με το front-end και ό,τι χρειάστηκε από back-end.
+          </p>
+          <pre class="mini-log"><code>&gt; role: back-end &amp; score/data sync
+&gt; globalgamejam.org/games/2025/bubble-jam-1-0</code></pre>
+          <a class="card-link" href="https://globalgamejam.org/games/2025/bubble-jam-1-0" target="_blank">Δες το παιχνίδι -&gt;</a>
+        </article>
+
+        <article class="card">
+          <h3>3. Burp Suite Lab Notes</h3>
+          <p>
+            Πρακτική σε HTTP requests/responses με Proxy &amp; Repeater, έλεγχος CSRF tokens,
+            sessions και συμπεριφοράς παραμέτρων σε web labs.
+          </p>
+          <pre class="mini-log"><code>&gt; Intercepted POST /my-account/email
+&gt; Tested invalid/missing csrf token</code></pre>
+        </article>
+
+      </div>
+    </section>
+
+    <footer class="contact-bar">
+      <a href="https://github.com/fotsvs" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/%CF%86%CF%8E%CF%84%CE%B7%CF%82-%CE%B2%CE%B1%CF%83%CE%B9%CE%BB%CF%8C%CF%80%CE%BF%CF%85%BB%CE%BF%CF%82-766395311/" target="_blank">LinkedIn</a>
+      <a href="mailto:fotisvasilopoulos1@gmail.com">E-mail</a>
+    </footer>
+
+  </main>
+</body>
+
+</html>

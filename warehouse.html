@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse WMS // Fotis Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="top-bar">
+    <a class="back-link" href="index.html">&lt;- Πίσω στο Portfolio</a>
+    <span class="top-badge" title="Warehouse WMS">.</span>
+  </div>
+
+  <main class="page page-wide">
+
+    <header class="hero">
+      <h1>Warehouse Management System</h1>
+      <p class="subtitle">HTML/JS + Firebase &amp; Isolated Sandbox Security Checks</p>
+    </header>
+
+    <section class="top-grid">
+      <div class="box">
+        <h2>Τι φτιάχτηκε</h2>
+        <p>
+          Σύστημα διαχείρισης αποθήκης σε HTML/JS με αποθήκευση δεδομένων στο Firebase για
+          την καταγραφή και διαχείριση προϊόντων στην πρακτική.
+        </p>
+      </div>
+
+      <div class="box">
+        <h2>Sandbox Έλεγχος &amp; Συμπεράσματα</h2>
+        <p>
+          Σε ξεχωριστό sandbox δοκίμασα έλεγχο εισόδων (DOM/HTML injection) και συμπεριφορά
+          ποσοτήτων/αιτημάτων ώστε να εντοπίσω πιθανά αδύναμα σημεία λογικής.
+        </p>
+        <pre class="mini-log"><code>POST /api/inventory/update
+{"item_id": 42, "qty": -50}</code></pre>
+      </div>
+    </section>
+
+    <section class="detail-box">
+      <h2>Φωτογραφίες <span class="hint-text">// κλικ στην εικόνα για πλήρες μέγεθος</span></h2>
+      <div class="gallery-grid">
+        <figure class="shot-card">
+          <img src="img/wms-1.png" alt="Κύρια οθόνη διαχείρισης αποθήκης" class="zoomable">
+          <figcaption>Κύρια οθόνη διαχείρισης προϊόντων και αποθέματος.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="img/wms-2.png" alt="Δοκιμή σε απομονωμένο sandbox περιβάλλον" class="zoomable">
+          <figcaption>Δοκιμές σε απομονωμένο sandbox (όχι στο ζωντανό σύστημα).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="contact-bar">
+      <a href="index.html">Αρχική</a>
+      <a href="https://github.com/fotsvs" target="_blank">GitHub</a>
+      <a href="mailto:fotisvasilopoulos1@gmail.com">E-mail</a>
+    </footer>
+
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Μεγέθυνση εικόνας">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+
+</html>
