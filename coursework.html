@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ακαδημαϊκές Εργασίες // Fotis Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="top-bar">
+    <a class="back-link" href="index.html">&lt;- Πίσω στο Portfolio</a>
+    <span class="top-badge" title="Coursework">.</span>
+  </div>
+
+  <main class="page page-wide">
+
+    <header class="hero">
+      <h1>Ακαδημαϊκές Εργασίες &amp; Labs</h1>
+      <p class="subtitle">ΣΑΕΚ ΔΕΛΤΑ // Βάσεις Δεδομένων, Προγραμματισμός (C &amp; Python) &amp; Data Analytics</p>
+    </header>
+
+    <section class="work-list">
+
+      <article class="detail-box">
+        <div class="work-header">
+          <h2>1. Σύστημα Διαχείρισης Βιβλιοθήκης σε C (CLI CRUD)</h2>
+          <span class="work-tag">Γλώσσα Προγραμματισμού Ι (C11)</span>
+        </div>
+        <p>
+          Εφαρμογή κονσόλας σε C11 με <code>struct Book</code> και στατικό πίνακα 100 εγγραφών.
+          Υποστηρίζει προσθήκη βιβλίου (ανάγνωση τίτλων/συγγραφέων με κενά μέσω <code>%[^
+]</code>),
+          στοιχισμένη προβολή πίνακα, αναζήτηση με ID και διαγραφή με μετατόπιση στοιχείων.
+        </p>
+        <pre class="mini-log"><code>struct Book { char title[100]; char author[100]; int year; int id; };
+// Operations: add() | view() | search() | delete()</code></pre>
+        <div class="work-actions">
+          <button type="button" class="btn-action primary" onclick="toggleViewer('pdf-c11', this)">Απόκρυψη PDF</button>
+          <a class="btn-action" href="docs/ergasia-c11-library.pdf" target="_blank">Άνοιγμα σε Νέα Καρτέλα -&gt;</a>
+        </div>
+        <div class="pdf-viewer-wrap" id="pdf-c11">
+          <iframe class="pdf-frame" src="docs/ergasia-c11-library.pdf#view=FitH" title="Εργασία C11 Βιβλιοθήκη"></iframe>
+        </div>
+      </article>
+
+      <article class="detail-box">
+        <div class="work-header">
+          <h2>2. Neo4j Graph Database &amp; Python Integration</h2>
+          <span class="work-tag">Βάσεις Δεδομένων ΙΙΙ (Neo4j / Cypher)</span>
+        </div>
+        <p>
+          Μοντελοποίηση δεδομένων βιντεοπαιχνιδιών σε γράφο με κόμβους <code>Game</code>, <code>Platform</code>,
+          <code>Developer</code> και <code>Genre</code>, εισαγωγή μέσω <code>LOAD CSV</code>, 10 αναλυτικά
+          Cypher queries και αυτοματοποίηση εκτέλεσης από Python με τον επίσημο <code>neo4j</code> driver.
+        </p>
+        <pre class="mini-log"><code>MATCH (g:Game)-[:RELEASED_ON]-&gt;(p:Platform {name: "Switch"})
+RETURN g.title, g.meta_score, g.user_score;</code></pre>
+        <div class="work-actions">
+          <button type="button" class="btn-action primary" onclick="toggleViewer('pdf-neo4j', this)">Απόκρυψη PDF</button>
+          <a class="btn-action" href="docs/ergasia-eksaminoy-neo4j.pdf" target="_blank">Άνοιγμα σε Νέα Καρτέλα -&gt;</a>
+        </div>
+        <div class="pdf-viewer-wrap" id="pdf-neo4j">
+          <iframe class="pdf-frame" src="docs/ergasia-eksaminoy-neo4j.pdf#view=FitH" title="Εργασία Neo4j"></iframe>
+        </div>
+      </article>
+
+      <article class="detail-box">
+        <div class="work-header">
+          <h2>3. MongoDB Queries &amp; PyMongo Automation</h2>
+          <span class="work-tag">Βάσεις Δεδομένων ΙΙ &amp; Python III</span>
+        </div>
+        <p>
+          Διαχείριση συλλογών στο MongoDB Compass (<code>insertMany</code>, <code>upsert</code>, <code>$inc</code>,
+          <code>$regex</code>, text indexes σε 21 ερωτήματα συλλογής <code>restaurants</code>) και εισαγωγή/ανάλυση
+          CSV tweets σε Python με <code>pandas</code> και <code>pymongo</code>.
+        </p>
+        <pre class="mini-log"><code>collection.create_index([("text", "text")])
+cursor = collection.find({"likes": {"$lt": 20}})</code></pre>
+        <div class="work-actions">
+          <button type="button" class="btn-action primary" onclick="switchMongoPdf('docs/mongodb-2.pdf', this)">Προβολή MongoDB (Compass)</button>
+          <button type="button" class="btn-action" onclick="switchMongoPdf('docs/pymongo.pdf', this)">Προβολή PyMongo (Python)</button>
+          <a class="btn-action" id="mongo-new-tab" href="docs/mongodb-2.pdf" target="_blank">Άνοιγμα σε Νέα Καρτέλα -&gt;</a>
+        </div>
+        <div class="pdf-viewer-wrap">
+          <iframe class="pdf-frame" id="frame-mongo" src="docs/mongodb-2.pdf#view=FitH" title="Εργασία MongoDB &amp; PyMongo"></iframe>
+        </div>
+      </article>
+
+      <article class="detail-box">
+        <div class="work-header">
+          <h2>4. Εννοιολογικός Σχεδιασμός (ER/EER) &amp; SQLite Queries</h2>
+          <span class="work-tag">Βάσεις Δεδομένων Ι</span>
+        </div>
+        <p>
+          Σχεδιασμός διαγραμμάτων Οντοτήτων-Συσχετίσεων (συσχετίσεις 1:1, 1:N, N:M, overlap/disjoint υποκλάσεις)
+          και υλοποίηση σύνθετων <code>SELECT</code> ερωτημάτων με <code>JOIN</code>, <code>AVG</code> και εμφωλευμένα
+          subqueries σε DB Browser for SQLite.
+        </p>
+        <pre class="mini-log"><code>SELECT Name, Year_From, Year_To FROM WAR
+WHERE Year_To &lt; 1930 AND War_ID IN (SELECT War_ID FROM AT_WAR WHERE Ship_Name='Γεώργιος Αβέρωφ');</code></pre>
+        <div class="work-actions">
+          <button type="button" class="btn-action primary" onclick="toggleViewer('pdf-sql', this)">Απόκρυψη PDF</button>
+          <a class="btn-action" href="docs/ergasia-sql-er.pdf" target="_blank">Άνοιγμα σε Νέα Καρτέλα -&gt;</a>
+        </div>
+        <div class="pdf-viewer-wrap" id="pdf-sql">
+          <iframe class="pdf-frame" src="docs/ergasia-sql-er.pdf#view=FitH" title="Εργασία ER &amp; SQLite"></iframe>
+        </div>
+      </article>
+
+      <article class="detail-box">
+        <div class="work-header">
+          <h2>5. Ανάλυση Δεδομένων &amp; Οπτικοποίηση στο Power BI</h2>
+          <span class="work-tag">Εφαρμογές Γραφείου &amp; Ψηφιακές Δεξιότητες</span>
+        </div>
+        <p>
+          Επεξεργασία dataset 801 εγγραφών (Pokedex CSV) στο Microsoft Power BI με κάρτες KPI,
+          Donut/Bar/Combo charts ανά γενιά και τύπο (Attack vs Defense) και εξαγωγή συμπερασμάτων.
+        </p>
+        <pre class="mini-log"><code>&gt; dataset: 801 records | 70 Legendary (8.74%)
+&gt; visuals: KPI Cards, Donut, Bar &amp; Line/Column Combo Charts</code></pre>
+        <div class="work-actions">
+          <button type="button" class="btn-action primary" onclick="toggleViewer('pdf-powerbi', this)">Απόκρυψη PDF</button>
+          <a class="btn-action" href="docs/fotis-basilopoylos-pokemon.pdf" target="_blank">Άνοιγμα σε Νέα Καρτέλα -&gt;</a>
+        </div>
+        <div class="pdf-viewer-wrap" id="pdf-powerbi">
+          <iframe class="pdf-frame" src="docs/fotis-basilopoylos-pokemon.pdf#view=FitH" title="Εργασία Power BI"></iframe>
+        </div>
+      </article>
+
+    </section>
+
+    <footer class="contact-bar">
+      <a href="index.html">Αρχική</a>
+      <a href="https://github.com/fotsvs" target="_blank">GitHub</a>
+      <a href="mailto:fotisvasilopoulos1@gmail.com">E-mail</a>
+    </footer>
+
+  </main>
+
+  <script>
+    function toggleViewer(id, btn) {
+      const box = document.getElementById(id);
+      if (box.style.display === 'none') {
+        box.style.display = 'block';
+        btn.textContent = 'Απόκρυψη PDF';
+        btn.classList.add('primary');
+      } else {
+        box.style.display = 'none';
+        btn.textContent = 'Προβολή PDF';
+        btn.classList.remove('primary');
+      }
+    }
+
+    function switchMongoPdf(src, clickedBtn) {
+      document.getElementById('frame-mongo').src = src + '#view=FitH';
+      document.getElementById('mongo-new-tab').href = src;
+      const buttons = clickedBtn.parentElement.querySelectorAll('button');
+      buttons.forEach(b => b.classList.remove('primary'));
+      clickedBtn.classList.add('primary');
+    }
+  </script>
+</body>
+
+</html>
